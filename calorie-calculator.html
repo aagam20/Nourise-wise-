@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Calorie Calculator | NourishWise</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .form-box { background: var(--color-surface); border: 1px solid var(--color-surface-tint); border-radius: var(--radius-lg); padding: var(--space-2xl); max-width: 680px; margin: 0 auto; box-shadow: var(--shadow-md); }
+    .form-group { margin-bottom: var(--space-lg); }
+    .form-group label { display: block; font-size: 0.9rem; font-weight: 600; color: var(--color-primary-dark); margin-bottom: 6px; }
+    .form-control { width: 100%; padding: 12px 14px; border: 1px solid var(--color-surface-tint); border-radius: var(--radius-sm); font-size: 1rem; background: var(--color-bg); color: var(--color-text); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md); }
+    @media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
+    .error-banner { background: #FDF2F2; border: 1px solid #F8B4B4; color: var(--color-danger); padding: 12px 16px; border-radius: var(--radius-sm); font-size: 0.9rem; margin-bottom: var(--space-lg); }
+    .results-card { margin-top: var(--space-2xl); padding: var(--space-2xl); background: var(--color-sage-soft); border-radius: var(--radius-md); border: 1px solid var(--color-sage); }
+    .res-metric { font-family: var(--font-serif); font-size: 2.2rem; color: var(--color-primary-dark); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <aside class="announcement-bar"><div class="container announcement-inner"><span>🌿 Evidence-informed nutrition education. NourishWise does not replace clinical medical advice.</span></div></aside>
+
+  <header class="site-header">
+    <div class="container header-container">
+      <a href="index.html" class="brand-logo"><span class="logo-leaf">🌱</span><span class="logo-text">Nourish<span>Wise</span></span></a>
+      <button class="mobile-nav-toggle" id="mobileNavToggle" aria-controls="primaryNav" aria-expanded="false"><span class="sr-only">Toggle navigation</span><span class="hamburger-box"><span class="hamburger-inner"></span></span></button>
+      <nav class="site-nav" id="primaryNav">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="nutrition.html" class="nav-link">Nutrition &amp; Diet</a></li>
+          <li><a href="supplements.html" class="nav-link">Supplements</a></li>
+          <li><a href="food-combinations.html" class="nav-link">Bioavailability</a></li>
+          <li><a href="calorie-calculator.html" class="nav-link active" aria-current="page">Calorie Calculator</a></li>
+          <li><a href="myths.html" class="nav-link">Myths</a></li>
+          <li><a href="meal-planner.html" class="btn btn-primary nav-cta">Plan My Meals</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section-padding bg-cream-alt text-center">
+      <div class="container">
+        <span class="section-eyebrow">Evidence-Based Physiology</span>
+        <h1 class="section-title">Daily Energy Expenditure Calculator</h1>
+        <p class="section-subtitle">Mifflin-St Jeor formula estimates for BMR and daily maintenance calories.</p>
+      </div>
+    </section>
+
+    <section class="section-padding">
+      <div class="container">
+        <div class="form-box">
+          <div id="calcError" class="error-banner" hidden role="alert"></div>
+
+          <form id="calorieForm" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="calcAge">Age (Years)</label>
+                <input type="number" id="calcAge" class="form-control" min="18" max="95" required placeholder="e.g. 26">
+              </div>
+              <div class="form-group">
+                <label for="calcSex">Biological Sex</label>
+                <select id="calcSex" class="form-control" required>
+                  <option value="male">Male (+5)</option>
+                  <option value="female">Female (-161)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="calcHeight">Height (cm)</label>
+                <input type="number" id="calcHeight" class="form-control" min="120" max="230" required placeholder="e.g. 175">
+              </div>
+              <div class="form-group">
+                <label for="calcWeight">Weight (kg)</label>
+                <input type="number" id="calcWeight" class="form-control" min="35" max="220" step="0.1" required placeholder="e.g. 70">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="calcActivity">Daily Activity Level</label>
+              <select id="calcActivity" class="form-control" required>
+                <option value="1.2">Sedentary (Little/no formal exercise)</option>
+                <option value="1.375">Lightly Active (1–3 days light exercise)</option>
+                <option value="1.55" selected>Moderately Active (3–5 days exercise)</option>
+                <option value="1.725">Very Active (6–7 days hard exercise)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="calcGoal">Primary Goal</label>
+              <select id="calcGoal" class="form-control" required>
+                <option value="maintain">Weight Maintenance</option>
+                <option value="loss">Gradual Fat Loss (~400 kcal deficit)</option>
+                <option value="gain">Lean Muscle Gain (~350 kcal surplus)</option>
+              </select>
+            </div>
+
+            <div style="display: flex; gap: var(--space-md); margin-top: var(--space-xl);">
+              <button type="submit" class="btn btn-primary" style="flex: 2;">Calculate Daily Calories</button>
+              <button type="button" id="calcResetBtn" class="btn btn-outline" style="flex: 1;">Reset</button>
+            </div>
+          </form>
+
+          <div id="calcResults" class="results-card" hidden aria-live="polite">
+            <h3 style="margin-bottom: var(--space-md);">Your Metabolic Profile</h3>
+            <div class="grid grid-2" style="margin-bottom: var(--space-lg);">
+              <div><span class="proof-label">Basal Metabolic Rate (BMR)</span><div id="resBMR" class="res-metric">—</div></div>
+              <div><span class="proof-label">Maintenance (TDEE)</span><div id="resTDEE" class="res-metric">—</div></div>
+            </div>
+            <div style="padding: var(--space-md); background: #fff; border-radius: var(--radius-sm); border-left: 3px solid var(--color-accent);">
+              <strong>Estimated Daily Target:</strong>
+              <div id="resTarget" style="font-size: 1.5rem; font-weight: 700; color: var(--color-primary-dark);">—</div>
+              <p id="resGoalNote" style="font-size: 0.85rem; margin: 4px 0 0 0; color: var(--color-text-muted);"></p>
+            </div>
+            <div style="margin-top: var(--space-lg); text-align: center;">
+              <a href="meal-planner.html" class="btn btn-primary">Build an Indian Meal Plan for This Target →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col footer-brand"><a href="index.html" class="brand-logo footer-logo"><span class="logo-leaf">🌱</span><span class="logo-text">Nourish<span>Wise</span></span></a><p class="footer-desc">Evidence-informed Indian wellness platform.</p></div>
+      <div class="footer-col"><h3 class="footer-heading">Education</h3><ul class="footer-links"><li><a href="nutrition.html">Nutrition &amp; Diet</a></li><li><a href="supplements.html">Supplements</a></li><li><a href="food-combinations.html">Bioavailability</a></li><li><a href="myths.html">Myths</a></li></ul></div>
+      <div class="footer-col"><h3 class="footer-heading">Tools</h3><ul class="footer-links"><li><a href="meal-planner.html">Meal Planner</a></li><li><a href="calorie-calculator.html">Calorie Calculator</a></li></ul></div>
+      <div class="footer-col footer-disclaimer"><h3 class="footer-heading">Notice</h3><p>Mathematical estimates do not replace individual metabolic testing.</p></div>
+    </div>
+    <div class="footer-bottom"><div class="container footer-bottom-inner"><p>&copy; 2026 NourishWise.</p></div></div>
+  </footer>
+  <script src="js/script.js"></script>
+</body>
+</html>

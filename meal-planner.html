@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Personalized Indian Meal Planner | NourishWise</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .planner-layout { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: var(--space-3xl); align-items: start; }
+    @media (max-width: 900px) { .planner-layout { grid-template-columns: 1fr; } }
+    .form-box { background: var(--color-surface); border: 1px solid var(--color-surface-tint); border-radius: var(--radius-lg); padding: var(--space-2xl); box-shadow: var(--shadow-md); }
+    .form-group { margin-bottom: var(--space-lg); }
+    .form-group label { display: block; font-size: 0.9rem; font-weight: 600; color: var(--color-primary-dark); margin-bottom: 6px; }
+    .form-control { width: 100%; padding: 12px 14px; border: 1px solid var(--color-surface-tint); border-radius: var(--radius-sm); font-size: 1rem; background: var(--color-bg); color: var(--color-text); }
+    .meal-block { background: var(--color-surface); border: 1px solid var(--color-surface-tint); border-radius: var(--radius-md); padding: var(--space-lg); margin-bottom: var(--space-lg); box-shadow: var(--shadow-sm); }
+    .meal-time-tag { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-accent); margin-bottom: 4px; display: block; }
+    .tag-container { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    @media print {
+      body { background: #fff !important; color: #000 !important; }
+      .site-header, .site-footer, .announcement-bar, .form-box, .btn { display: none !important; }
+      .planner-layout { display: block !important; }
+      #plannerResults { display: block !important; border: none !important; box-shadow: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <aside class="announcement-bar"><div class="container announcement-inner"><span>🌿 Evidence-informed nutrition education. NourishWise does not replace clinical medical advice.</span></div></aside>
+
+  <header class="site-header">
+    <div class="container header-container">
+      <a href="index.html" class="brand-logo"><span class="logo-leaf">🌱</span><span class="logo-text">Nourish<span>Wise</span></span></a>
+      <button class="mobile-nav-toggle" id="mobileNavToggle" aria-controls="primaryNav" aria-expanded="false"><span class="sr-only">Toggle navigation</span><span class="hamburger-box"><span class="hamburger-inner"></span></span></button>
+      <nav class="site-nav" id="primaryNav">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="nutrition.html" class="nav-link">Nutrition &amp; Diet</a></li>
+          <li><a href="supplements.html" class="nav-link">Supplements</a></li>
+          <li><a href="food-combinations.html" class="nav-link">Bioavailability</a></li>
+          <li><a href="calorie-calculator.html" class="nav-link">Calorie Calculator</a></li>
+          <li><a href="myths.html" class="nav-link">Myths</a></li>
+          <li><a href="meal-planner.html" class="btn btn-primary nav-cta active" aria-current="page">Plan My Meals</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section-padding bg-cream-alt text-center">
+      <div class="container">
+        <span class="section-eyebrow">Interactive System</span>
+        <h1 class="section-title">Personalized Indian Meal Planner</h1>
+        <p class="section-subtitle">Wholesome, real-food Indian meal templates tailored to your diet and budget.</p>
+      </div>
+    </section>
+
+    <section class="section-padding">
+      <div class="container planner-layout">
+        <div class="form-box">
+          <h2 style="font-size: 1.4rem; margin-bottom: var(--space-lg);">Configure Daily Profile</h2>
+          <form id="mealPlannerForm">
+            <div class="form-group">
+              <label for="dietPref">Dietary Preference</label>
+              <select id="dietPref" class="form-control" required>
+                <option value="vegetarian" selected>Vegetarian (Dairy &amp; Pulses)</option>
+                <option value="vegan">100% Plant-Based (Vegan)</option>
+                <option value="nonveg">Flexitarian / Non-Vegetarian (Eggs, Fish, Poultry)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="budgetPref">Grocery Budget</label>
+              <select id="budgetPref" class="form-control" required>
+                <option value="budget" selected>Budget-Friendly (Staple Pulses, Veg)</option>
+                <option value="flexible">Flexible (Paneer, Tofu, Seeds)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="plannerGoal">Primary Objective</label>
+              <select id="plannerGoal" class="form-control" required>
+                <option value="general-health" selected>General Health &amp; Digestion</option>
+                <option value="muscle-gain">Muscle Hypertrophy &amp; Strength</option>
+                <option value="fat-loss">Gradual Fat Loss &amp; Satiety</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="exclusions">Optional Exclusions or Dislikes</label>
+              <input type="text" id="exclusions" class="form-control" placeholder="e.g. peanuts, dairy, gluten">
+            </div>
+            <div style="display: flex; gap: var(--space-md); margin-top: var(--space-xl);">
+              <button type="submit" class="btn btn-primary" style="flex: 2;">Generate Daily Plan</button>
+              <button type="button" id="plannerResetBtn" class="btn btn-outline" style="flex: 1;">Reset</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="plannerResults" hidden aria-live="polite">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-lg);">
+            <div><span id="planDietBadge" class="badge badge-accent">VEGETARIAN</span> <span id="planGoalBadge" class="badge badge-accent">GENERAL HEALTH</span></div>
+            <button onclick="window.print()" class="btn btn-secondary" style="padding: 6px 12px; font-size: 0.8rem;">🖨️ Print Plan</button>
+          </div>
+          <div id="exclusionNotice" class="bio-example-box" style="margin-bottom: var(--space-lg);" hidden></div>
+
+          <div class="meal-block">
+            <span class="meal-time-tag">Breakfast (7:30 – 9:00 AM)</span>
+            <h3 id="bfTitle">—</h3>
+            <p id="bfDesc" style="color: var(--color-text-muted);">—</p>
+            <div id="bfTags" class="tag-container"></div>
+          </div>
+          <div class="meal-block">
+            <span class="meal-time-tag">Lunch (12:30 – 2:00 PM)</span>
+            <h3 id="lunchTitle">—</h3>
+            <p id="lunchDesc" style="color: var(--color-text-muted);">—</p>
+            <div id="lunchTags" class="tag-container"></div>
+          </div>
+          <div class="meal-block">
+            <span class="meal-time-tag">Evening Snack (4:30 – 5:30 PM)</span>
+            <h3 id="snackTitle">—</h3>
+            <p id="snackDesc" style="color: var(--color-text-muted);">—</p>
+            <div id="snackTags" class="tag-container"></div>
+          </div>
+          <div class="meal-block">
+            <span class="meal-time-tag">Dinner (7:30 – 8:45 PM)</span>
+            <h3 id="dinnerTitle">—</h3>
+            <p id="dinnerDesc" style="color: var(--color-text-muted);">—</p>
+            <div id="dinnerTags" class="tag-container"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col footer-brand"><a href="index.html" class="brand-logo footer-logo"><span class="logo-leaf">🌱</span><span class="logo-text">Nourish<span>Wise</span></span></a><p class="footer-desc">Evidence-informed Indian wellness platform.</p></div>
+      <div class="footer-col"><h3 class="footer-heading">Education</h3><ul class="footer-links"><li><a href="nutrition.html">Nutrition &amp; Diet</a></li><li><a href="supplements.html">Supplements</a></li><li><a href="food-combinations.html">Bioavailability</a></li><li><a href="myths.html">Myths</a></li></ul></div>
+      <div class="footer-col"><h3 class="footer-heading">Tools</h3><ul class="footer-links"><li><a href="meal-planner.html">Meal Planner</a></li><li><a href="calorie-calculator.html">Calorie Calculator</a></li></ul></div>
+      <div class="footer-col footer-disclaimer"><h3 class="footer-heading">Notice</h3><p>Predefined templates for educational exploration.</p></div>
+    </div>
+    <div class="footer-bottom"><div class="container footer-bottom-inner"><p>&copy; 2026 NourishWise.</p></div></div>
+  </footer>
+  <script src="js/script.js"></script>
+</body>
+</html>
